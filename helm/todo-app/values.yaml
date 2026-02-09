@@ -1,0 +1,59 @@
+backend:
+  name: todo-backend
+  image:
+    repository: todo-backend
+    tag: latest
+    pullPolicy: Never
+  replicas: 2
+  service:
+    type: ClusterIP
+    port: 8000
+  resources:
+    requests:
+      cpu: 100m
+      memory: 128Mi
+    limits:
+      cpu: 500m
+      memory: 512Mi
+  livenessProbe:
+    path: /
+    initialDelaySeconds: 10
+    periodSeconds: 10
+  readinessProbe:
+    path: /
+    initialDelaySeconds: 10
+    periodSeconds: 10
+
+frontend:
+  name: todo-frontend
+  image:
+    repository: todo-frontend
+    tag: latest
+    pullPolicy: Never
+  replicas: 2
+  service:
+    type: NodePort
+    port: 80
+    nodePort: 30080
+  resources:
+    requests:
+      cpu: 50m
+      memory: 64Mi
+    limits:
+      cpu: 200m
+      memory: 256Mi
+  livenessProbe:
+    path: /
+    initialDelaySeconds: 5
+    periodSeconds: 10
+  readinessProbe:
+    path: /
+    initialDelaySeconds: 5
+    periodSeconds: 10
+
+config:
+  databaseUrl: "sqlite:///./tasks.db"
+  port: "8000"
+
+secret:
+  jwtSecret: "your-secret-key-change-in-production"

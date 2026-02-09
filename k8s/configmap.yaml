@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: todo-config
+data:
+  DATABASE_URL: "sqlite:///./tasks.db"
+  PORT: "8000"
